@@ -28,41 +28,16 @@
       line-height: 1.5;
     }
 
-    header, footer {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-    }
+    header, footer { background: var(--card); border-bottom: 1px solid var(--border); }
+    footer { border-top: 1px solid var(--border); border-bottom: 0; }
 
-    footer {
-      border-top: 1px solid var(--border);
-      border-bottom: 0;
-    }
+    .wrap { width: min(920px, calc(100% - 32px)); margin: 0 auto; }
+    header .wrap { padding: 28px 0; }
+    main.wrap { padding: 28px 0 48px; }
+    footer .wrap { padding: 20px 0; color: var(--muted); font-size: 13px; }
 
-    .wrap {
-      width: min(920px, calc(100% - 32px));
-      margin: 0 auto;
-    }
-
-    header .wrap { padding: 32px 0; }
-    main.wrap { padding: 32px 0 48px; }
-    footer .wrap {
-      padding: 20px 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(24px, 4vw, 34px);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; letter-spacing: -0.02em; }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
 
     .card {
       background: var(--card);
@@ -73,33 +48,23 @@
       margin-bottom: 24px;
     }
 
-    h2 { margin: 0 0 18px; font-size: 20px; }
-    h3 { margin: 20px 0 10px; font-size: 15px; }
+    h2 { margin: 0 0 6px; font-size: 20px; }
+    h3 { margin: 0; font-size: 15px; }
 
-    label {
-      display: block;
-      font-weight: 650;
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
+    label { display: block; font-weight: 650; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .hint { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+    .field { margin-bottom: 20px; }
+    .field.narrow { max-width: 220px; }
 
-    .hint {
-      color: var(--muted);
-      font-size: 12px;
-      margin: 0 0 8px;
-    }
-
-    .field { margin-bottom: 18px; }
-
-    .req-row {
+    .req {
       border: 1px solid var(--border);
-      background: #fff;
       border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: #fff;
     }
 
-    .req-row-header {
+    .row-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -107,23 +72,25 @@
       margin-bottom: 10px;
     }
 
-    .req-row-title {
-      font-weight: 700;
-      font-size: 14px;
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
+
+    .revs {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--soft);
     }
 
-    .req-fields {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
+    .rev {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fff;
     }
 
-    .req-field label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 650;
-      margin-bottom: 4px;
-    }
+    .rev-title { font-weight: 650; font-size: 13px; }
 
     input[type="text"] {
       width: 100%;
@@ -137,29 +104,44 @@
       outline: none;
     }
 
-    input[type="text"]:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(63, 74, 84, 0.13);
-    }
+    input[type="text"]:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(63, 74, 84, 0.13); }
+    input.invalid { border-color: var(--danger); box-shadow: 0 0 0 3px rgba(159, 45, 45, 0.1); }
 
-    input.invalid {
-      border-color: var(--danger);
-      box-shadow: 0 0 0 3px rgba(159, 45, 45, 0.1);
-    }
-
-    .error {
-      color: var(--danger);
-      font-size: 12px;
-      min-height: 18px;
-      margin-top: 4px;
-    }
-
-    .actions {
+    .check {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 20px;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin: 6px 0 0;
+      cursor: pointer;
     }
+
+    .check input { margin: 0; }
+
+    .pendente-aviso {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 10px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .error { color: var(--danger); font-size: 12px; min-height: 16px; margin-top: 3px; }
+    .error-box {
+      color: var(--danger);
+      background: #f9e4e4;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      margin-top: 14px;
+    }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
 
     button {
       border: 1px solid var(--border);
@@ -173,86 +155,31 @@
       cursor: pointer;
     }
 
-    button.primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.link { border: 0; background: none; height: auto; padding: 4px 0; color: var(--primary); }
+    button.icon { width: 34px; height: 34px; padding: 0; color: var(--danger); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    button.icon {
-      width: 40px;
-      padding: 0;
-      color: var(--danger);
-    }
-
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .result-line {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 14px;
-    }
-
-    .result-line strong {
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .result-line.highlight {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
+    .badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
     .badge.success { background: #e6f3ec; color: var(--success); }
     .badge.warning { background: #fff4dc; color: var(--warning); }
-    .badge.danger { background: #f9e4e4; color: var(--danger); }
 
-    .der-status {
+    .res-base { font-size: 14px; margin: 0 0 14px; }
+
+    .res-req {
       border: 1px solid var(--border);
       background: var(--soft);
       border-radius: 12px;
-      padding: 12px;
-      margin: 10px 0;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
 
-    .der-status .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-
-    .der-status p {
-      margin: 0 0 4px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .der-status p.prescricao-texto {
-      color: var(--text);
-      margin-top: 6px;
-    }
+    .res-req ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+    .res-req li { margin-bottom: 3px; }
+    .res-req li.resultado { font-weight: 650; }
 
     textarea {
       width: 100%;
-      min-height: 520px;
       resize: vertical;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -263,17 +190,15 @@
       white-space: pre-wrap;
     }
 
-    .hidden { display: none; }
+    #minuta { min-height: 460px; }
+    #dispositivo { min-height: 90px; }
+
+    .out-header { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+    .hidden { display: none !important; }
 
     @media (max-width: 620px) {
       .card { padding: 18px; }
-      .req-fields { grid-template-columns: 1fr; }
-      .result-line { display: block; }
-      .result-line strong {
-        display: block;
-        text-align: left;
-        margin-top: 3px;
-      }
+      .grid, .grid.two { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -282,33 +207,24 @@
   <header>
     <div class="wrap">
       <h1>Calculadora de Prescrição Previdenciária</h1>
-      <p class="subtitle">DER, requerimento administrativo, revisão e Súmula nº 74 da TNU</p>
+      <p class="subtitle">Casos com pedido administrativo de revisão · Súmula 74 da TNU</p>
     </div>
   </header>
 
   <main class="wrap">
     <section class="card">
-      <h2>Marcos temporais</h2>
-
-      <div class="field">
-        <label>Requerimentos administrativos originários</label>
-        <p class="hint">Informe a DER e a data da decisão final de cada requerimento. A DER identifica o marco administrativo amplo; a prescrição relativa ao próprio requerimento nasce com a decisão final, quando a pretensão resistida se consolida. Formato: dd/mm/aaaa. Máximo de 5 requerimentos.</p>
-        <div id="reqs"></div>
-        <button type="button" id="addReq">Adicionar requerimento</button>
+      <div class="field narrow">
+        <label for="ajuizamento">Data do ajuizamento</label>
+        <input id="ajuizamento" data-key="ajuizamento" type="text" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" />
+        <div class="error" id="err-ajuizamento"></div>
       </div>
 
-      <div class="field">
-        <label>Pedidos administrativos de revisão</label>
-        <p class="hint">Para cada pedido de revisão, informe o protocolo e a data da comunicação da decisão administrativa final. A revisão suspende a prescrição já iniciada. É possível registrar até 2 pedidos de revisão sobre a mesma matéria de fato.</p>
-        <div id="revisoes"></div>
-        <button type="button" id="addRevisao">Adicionar segundo pedido de revisão</button>
-      </div>
+      <h2>Requerimentos de concessão</h2>
+      <p class="hint">Informe cada requerimento de concessão e, dentro dele, os pedidos de revisão que se referem a ele. Com mais de um requerimento, informe também o NB de cada um.</p>
+      <div id="reqs"></div>
+      <button type="button" class="link" id="addReq">+ Adicionar outro requerimento de concessão</button>
 
-      <div class="field">
-        <label for="dataAjuizamento">Data do ajuizamento da ação</label>
-        <input id="dataAjuizamento" type="text" inputmode="numeric" maxlength="10" placeholder="dd/mm/aaaa" autocomplete="off" />
-        <div class="error" id="err-dataAjuizamento"></div>
-      </div>
+      <div class="error-box hidden" id="err-geral"></div>
 
       <div class="actions">
         <button type="button" class="primary" id="calcular">Calcular</button>
@@ -317,19 +233,25 @@
     </section>
 
     <section class="card hidden" id="resultadoCard">
-      <h2>Resultado do cálculo</h2>
+      <h2>Resultado</h2>
       <div id="resultado"></div>
-      <h3>Análise por requerimento</h3>
-      <div id="derStatuses"></div>
-      <div id="conclusaoBadge" style="margin-top: 12px;"></div>
     </section>
 
     <section class="card hidden" id="minutaCard">
-      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+      <div class="out-header">
         <h2 style="margin:0;">Minuta de fundamentação</h2>
-        <button type="button" id="copiar">Copiar minuta</button>
+        <button type="button" data-copiar="minuta">Copiar minuta</button>
       </div>
       <textarea id="minuta" readonly></textarea>
+    </section>
+
+    <section class="card hidden" id="dispositivoCard">
+      <div class="out-header">
+        <h2 style="margin:0;">Trecho para o dispositivo</h2>
+        <button type="button" data-copiar="dispositivo">Copiar</button>
+      </div>
+      <p class="hint" id="dispositivoHint"></p>
+      <textarea id="dispositivo" readonly></textarea>
     </section>
   </main>
 
@@ -339,770 +261,276 @@
     </div>
   </footer>
 
+  <script src="calc.js"></script>
   <script>
-    const state = {
-      requerimentos: [{ der: "", decisao: "" }],
-      revisoes: [{ pedido: "", decisao: "" }],
-      dataAjuizamento: "",
-      resultado: null,
-      parsedDates: null,
-    };
-
+    const C = window.CalcPresc;
     const $ = (id) => document.getElementById(id);
 
-    function maskDateBR(raw) {
-      const digits = String(raw || "").replace(/\D/g, "").slice(0, 8);
-      if (digits.length <= 2) return digits;
-      if (digits.length <= 4) return digits.slice(0, 2) + "/" + digits.slice(2);
-      return digits.slice(0, 2) + "/" + digits.slice(2, 4) + "/" + digits.slice(4);
+    const novaRevisao = () => ({ protocolo: "", decisao: "", pendente: false });
+    const novoRequerimento = (comRevisao) => ({
+      nb: "", der: "", decisao: "", pendente: false,
+      revisoes: comRevisao ? [novaRevisao()] : [],
+    });
+
+    const state = {
+      ajuizamento: "",
+      requerimentos: [novoRequerimento(true)],
+    };
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
 
-    function digitCount(value) {
-      return String(value || "").replace(/\D/g, "").length;
+    // ── Construção do formulário ─────────────────────────────
+
+    function el(tag, attrs, children) {
+      const e = document.createElement(tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => {
+        if (k === "class") e.className = v;
+        else if (k === "text") e.textContent = v;
+        else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+        else e.setAttribute(k, v);
+      });
+      (children || []).forEach((c) => c && e.appendChild(c));
+      return e;
     }
 
-    function parseDataBR(value) {
-      if (!value) return null;
-      const normalized = String(value).trim();
-      if (!/^\d{2}\/\d{2}\/\d{4}$/.test(normalized) && !/^\d{8}$/.test(normalized)) return null;
-      const digits = normalized.replace(/\D/g, "");
-      if (digits.length !== 8) return null;
-
-      const dia = Number(digits.slice(0, 2));
-      const mes = Number(digits.slice(2, 4));
-      const ano = Number(digits.slice(4, 8));
-      if (!dia || !mes || !ano) return null;
-      if (mes < 1 || mes > 12) return null;
-      if (dia < 1 || dia > 31) return null;
-      if (ano < 1900 || ano > 2999) return null;
-
-      const d = new Date(ano, mes - 1, dia);
-      if (d.getFullYear() !== ano || d.getMonth() !== mes - 1 || d.getDate() !== dia) return null;
-
-      const endOfToday = new Date();
-      endOfToday.setHours(23, 59, 59, 999);
-      if (d > endOfToday) return null;
-
-      d.setHours(12, 0, 0, 0);
-      return d;
+    function campo(rotulo, key, valor, tipo, onValor) {
+      const id = "f-" + key.replace(/\./g, "-");
+      const input = el("input", {
+        id, type: "text", "data-key": key, autocomplete: "off",
+        inputmode: "numeric",
+        maxlength: tipo === "nb" ? "13" : "10",
+        placeholder: tipo === "nb" ? "000.000.000-0" : "dd/mm/aaaa",
+      });
+      input.value = valor;
+      input.addEventListener("input", () => {
+        const v = tipo === "nb" ? C.mascaraNB(input.value) : C.mascaraData(input.value);
+        input.value = v;
+        onValor(v);
+        limparErro(key);
+        limparResultado();
+      });
+      return el("div", {}, [
+        el("label", { for: id, text: rotulo }),
+        input,
+        el("div", { class: "error", id: "err-" + key }),
+      ]);
     }
 
-    function fmt(date) {
-      const d = String(date.getDate()).padStart(2, "0");
-      const m = String(date.getMonth() + 1).padStart(2, "0");
-      const y = date.getFullYear();
-      return d + "/" + m + "/" + y;
-    }
-
-    function daysInMonth(year, monthIndex) {
-      return new Date(year, monthIndex + 1, 0).getDate();
-    }
-
-    function makeDate(year, monthIndex, day) {
-      const d = new Date(year, monthIndex, day);
-      d.setHours(12, 0, 0, 0);
-      return d;
-    }
-
-    function addYears(date, amount) {
-      const year = date.getFullYear() + amount;
-      const month = date.getMonth();
-      const day = Math.min(date.getDate(), daysInMonth(year, month));
-      return makeDate(year, month, day);
-    }
-
-    function addMonths(date, amount) {
-      const totalMonths = date.getFullYear() * 12 + date.getMonth() + amount;
-      const year = Math.floor(totalMonths / 12);
-      const month = ((totalMonths % 12) + 12) % 12;
-      const day = Math.min(date.getDate(), daysInMonth(year, month));
-      return makeDate(year, month, day);
-    }
-
-    function addDays(date, amount) {
-      const d = makeDate(date.getFullYear(), date.getMonth(), date.getDate());
-      d.setDate(d.getDate() + amount);
-      return d;
-    }
-
-    function dayNumber(date) {
-      return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
-    }
-
-    function differenceInCalendarDays(dateLeft, dateRight) {
-      return dayNumber(dateLeft) - dayNumber(dateRight);
-    }
-
-    function calcularIntervalo(dataInicial, dataFinal) {
-      if (dataFinal < dataInicial) return { anos: 0, meses: 0, dias: 0, totalDias: 0 };
-      const totalDias = differenceInCalendarDays(dataFinal, dataInicial);
-      let anos = 0;
-      let meses = 0;
-      let cursor = new Date(dataInicial);
-
-      while (true) {
-        const next = addYears(cursor, 1);
-        if (next <= dataFinal) {
-          cursor = next;
-          anos++;
-        } else {
-          break;
-        }
+    function campoDecisao(rotulo, key, obj) {
+      const wrap = el("div");
+      if (obj.pendente) {
+        wrap.appendChild(el("label", { text: rotulo }));
+        wrap.appendChild(el("div", { class: "pendente-aviso", text: "Sem decisão até o ajuizamento" }));
+        wrap.appendChild(el("div", { class: "error", id: "err-" + key }));
+      } else {
+        wrap.appendChild(campo(rotulo, key, obj.decisao, "data", (v) => { obj.decisao = v; }));
       }
-
-      while (true) {
-        const next = addMonths(cursor, 1);
-        if (next <= dataFinal) {
-          cursor = next;
-          meses++;
-        } else {
-          break;
-        }
-      }
-
-      const dias = differenceInCalendarDays(dataFinal, cursor);
-      return { anos, meses, dias, totalDias };
+      const chk = el("input", { type: "checkbox" });
+      chk.checked = obj.pendente;
+      chk.addEventListener("change", () => {
+        obj.pendente = chk.checked;
+        if (obj.pendente) obj.decisao = "";
+        limparResultado();
+        render();
+      });
+      wrap.appendChild(el("label", { class: "check" }, [chk, document.createTextNode("Sem decisão até o ajuizamento")]));
+      return wrap;
     }
 
-    function formatarIntervalo(intervalo) {
-      const parts = [];
-      if (intervalo.anos > 0) parts.push(intervalo.anos + " " + (intervalo.anos === 1 ? "ano" : "anos"));
-      if (intervalo.meses > 0) parts.push(intervalo.meses + " " + (intervalo.meses === 1 ? "mês" : "meses"));
-      if (intervalo.dias > 0) parts.push(intervalo.dias + " " + (intervalo.dias === 1 ? "dia" : "dias"));
-      if (parts.length === 0) return "0 dias";
-      if (parts.length === 1) return parts[0];
-      return parts.slice(0, -1).join(", ") + " e " + parts[parts.length - 1];
-    }
+    function blocoRevisoes(req, i) {
+      const n = req.revisoes.length;
+      const box = el("div", { class: "revs" });
+      box.appendChild(el("div", { class: "rev-title", text: state.requerimentos.length > 1 ? "Pedidos de revisão deste requerimento" : "Pedidos de revisão" }));
+      box.lastChild.style.marginBottom = "8px";
 
-    function mergeIntervalos(intervalos) {
-      const arr = intervalos
-        .map((iv) => ({ inicio: iv.inicio, fim: iv.fim }))
-        .filter((iv) => dayNumber(iv.fim) > dayNumber(iv.inicio))
-        .sort((a, b) => dayNumber(a.inicio) - dayNumber(b.inicio));
+      if (n === 0) box.appendChild(el("p", { class: "hint", text: "Nenhum pedido de revisão para este requerimento." }));
 
-      if (arr.length === 0) return [];
-      const merged = [{ inicio: arr[0].inicio, fim: arr[0].fim }];
+      req.revisoes.forEach((rev, j) => {
+        const key = "r" + i + ".v" + j;
+        const titulo = n > 1 ? (j + 1) + "º pedido de revisão" : "Pedido de revisão";
+        const remover = el("button", {
+          type: "button", class: "icon", title: "Remover pedido de revisão", text: "×",
+          onclick: () => { req.revisoes.splice(j, 1); limparResultado(); render(); },
+        });
+        box.appendChild(el("div", { class: "rev" }, [
+          el("div", { class: "row-header" }, [el("div", { class: "rev-title", text: titulo }), remover]),
+          el("div", { class: "grid two" }, [
+            campo("Protocolo", key + ".protocolo", rev.protocolo, "data", (v) => { rev.protocolo = v; }),
+            campoDecisao("Decisão final", key + ".decisao", rev),
+          ]),
+        ]));
+      });
 
-      for (let i = 1; i < arr.length; i++) {
-        const last = merged[merged.length - 1];
-        if (dayNumber(arr[i].inicio) <= dayNumber(last.fim)) {
-          if (dayNumber(arr[i].fim) > dayNumber(last.fim)) last.fim = arr[i].fim;
-        } else {
-          merged.push({ inicio: arr[i].inicio, fim: arr[i].fim });
-        }
-      }
-
-      return merged;
-    }
-
-    function calcularMarco(dataAjuizamento, revisoes) {
-      let marco = addYears(dataAjuizamento, -5);
-      const intervalosEfetivos = [];
-
-      const intervalos = mergeIntervalos(
-        revisoes.map((r) => ({ inicio: r.pedido, fim: r.decisao }))
-      );
-
-      const ordenados = intervalos
-        .slice()
-        .sort((a, b) => dayNumber(b.fim) - dayNumber(a.fim));
-
-      for (const iv of ordenados) {
-        if (dayNumber(iv.fim) >= dayNumber(marco)) {
-          const dias = differenceInCalendarDays(iv.fim, iv.inicio);
-          marco = addDays(marco, -dias);
-          intervalosEfetivos.push({
-            inicio: iv.inicio,
-            fim: iv.fim,
-            intervalo: calcularIntervalo(iv.inicio, iv.fim),
-          });
-        } else {
-          break;
-        }
-      }
-
-      intervalosEfetivos.sort((a, b) => dayNumber(a.inicio) - dayNumber(b.inicio));
-      return { marco, intervalosEfetivos };
-    }
-
-    function calcularPrescricao(input) {
-      const requerimentos = input.requerimentos;
-      const revisoes = input.revisoes;
-      const dataAjuizamento = input.dataAjuizamento;
-
-      const marcoSimples = addYears(dataAjuizamento, -5);
-      const calculoMarco = calcularMarco(dataAjuizamento, revisoes);
-      const marcoPrescricional = calculoMarco.marco;
-      const suspensaoTotalDias = differenceInCalendarDays(marcoSimples, marcoPrescricional);
-
-      const marcosNascimento = requerimentos
-        .slice()
-        .sort((a, b) => a.der.getTime() - b.der.getTime())
-        .map((r, i) => ({
-          label: "Requerimento " + (i + 1) + " (DER " + fmt(r.der) + "; decisão final " + fmt(r.decisao) + ")",
-          der: r.der,
-          decisao: r.decisao,
-          intervalo: calcularIntervalo(r.der, r.decisao),
+      if (n < C.MAX_REVISOES) {
+        box.appendChild(el("button", {
+          type: "button", class: "link",
+          text: n === 0 ? "+ Adicionar pedido de revisão" : "+ Adicionar segundo pedido de revisão",
+          onclick: () => { req.revisoes.push(novaRevisao()); limparResultado(); render(); },
         }));
-
-      const periodosComputados = calculoMarco.intervalosEfetivos.map((iv, i) => ({
-        label: "Pedido de revisão efetivamente computado " + (i + 1) + " (" + fmt(iv.inicio) + " a " + fmt(iv.fim) + ")",
-        inicio: iv.inicio,
-        fim: iv.fim,
-        intervalo: iv.intervalo,
-      }));
-
-      const periodosRevisaoInformados = revisoes.map((r, i) => ({
-        label: "Pedido de revisão " + (i + 1) + " (protocolo " + fmt(r.pedido) + " a " + fmt(r.decisao) + ")",
-        intervalo: calcularIntervalo(r.pedido, r.decisao),
-      }));
-
-      const requerimentoStatuses = requerimentos
-        .slice()
-        .sort((a, b) => a.der.getTime() - b.der.getTime())
-        .map((req) => {
-          const haPrescricao =
-            dayNumber(req.der) < dayNumber(marcoPrescricional) &&
-            dayNumber(req.decisao) < dayNumber(marcoPrescricional);
-
-          return {
-            der: req.der,
-            decisaoRequerimento: req.decisao,
-            haPrescricao,
-            diaAnteriorMarco: haPrescricao ? addDays(marcoPrescricional, -1) : null,
-          };
-        });
-
-      return {
-        marcoSimples,
-        marcoPrescricional,
-        suspensaoTotalDias,
-        diferencaFavorSegurado: suspensaoTotalDias,
-        marcosNascimento,
-        periodosComputados,
-        periodosRevisaoInformados,
-        requerimentoStatuses,
-      };
-    }
-
-    function haAlgumaPrescricao(resultado) {
-      return resultado.requerimentoStatuses.some((s) => s.haPrescricao);
-    }
-
-    function clearErrors() {
-      document.querySelectorAll("input").forEach((input) => input.classList.remove("invalid"));
-      document.querySelectorAll(".error").forEach((el) => { el.textContent = ""; });
-    }
-
-    function clearResult() {
-      state.resultado = null;
-      state.parsedDates = null;
-      $("resultadoCard").classList.add("hidden");
-      $("minutaCard").classList.add("hidden");
-    }
-
-    function setFieldValue(id, value) {
-      state[id] = maskDateBR(value);
-      $(id).value = state[id];
-      $(id).classList.remove("invalid");
-      $("err-" + id).textContent = "";
-      clearResult();
-    }
-
-    function makeReqField(label, inputEl, errorEl) {
-      const field = document.createElement("div");
-      field.className = "req-field";
-      const lbl = document.createElement("label");
-      lbl.textContent = label;
-      field.appendChild(lbl);
-      field.appendChild(inputEl);
-      field.appendChild(errorEl);
-      return field;
-    }
-
-    function makeDateInput(value, onInput) {
-      const input = document.createElement("input");
-      input.type = "text";
-      input.inputMode = "numeric";
-      input.maxLength = 10;
-      input.placeholder = "dd/mm/aaaa";
-      input.autocomplete = "off";
-      input.value = value;
-      input.addEventListener("input", onInput);
-      return input;
-    }
-
-    function renderRequerimentos() {
-      const container = $("reqs");
-      container.innerHTML = "";
-
-      state.requerimentos.forEach((req, index) => {
-        const row = document.createElement("div");
-        row.className = "req-row";
-
-        const header = document.createElement("div");
-        header.className = "req-row-header";
-
-        const title = document.createElement("div");
-        title.className = "req-row-title";
-        title.textContent = "Requerimento " + (index + 1);
-
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "icon";
-        remove.textContent = "×";
-        remove.title = "Remover requerimento";
-        remove.disabled = state.requerimentos.length <= 1;
-        remove.addEventListener("click", function () {
-          if (state.requerimentos.length <= 1) return;
-          state.requerimentos.splice(index, 1);
-          clearResult();
-          renderRequerimentos();
-        });
-
-        header.appendChild(title);
-        header.appendChild(remove);
-
-        const fields = document.createElement("div");
-        fields.className = "req-fields";
-
-        const derError = document.createElement("div");
-        derError.className = "error";
-        derError.id = "err-req-" + index + "-der";
-
-        const derInput = makeDateInput(req.der, function () {
-          state.requerimentos[index].der = maskDateBR(derInput.value);
-          derInput.value = state.requerimentos[index].der;
-          derInput.classList.remove("invalid");
-          derError.textContent = "";
-          clearResult();
-        });
-        derInput.dataset.reqIndex = String(index);
-        derInput.dataset.reqField = "der";
-
-        const decisaoError = document.createElement("div");
-        decisaoError.className = "error";
-        decisaoError.id = "err-req-" + index + "-decisao";
-
-        const decisaoInput = makeDateInput(req.decisao, function () {
-          state.requerimentos[index].decisao = maskDateBR(decisaoInput.value);
-          decisaoInput.value = state.requerimentos[index].decisao;
-          decisaoInput.classList.remove("invalid");
-          decisaoError.textContent = "";
-          clearResult();
-        });
-        decisaoInput.dataset.reqIndex = String(index);
-        decisaoInput.dataset.reqField = "decisao";
-
-        fields.appendChild(makeReqField("DER", derInput, derError));
-        fields.appendChild(makeReqField("Decisão final do requerimento", decisaoInput, decisaoError));
-        row.appendChild(header);
-        row.appendChild(fields);
-        container.appendChild(row);
-      });
-
-      $("addReq").disabled = state.requerimentos.length >= 5;
-    }
-
-    function renderRevisoes() {
-      const container = $("revisoes");
-      container.innerHTML = "";
-
-      state.revisoes.forEach((rev, index) => {
-        const row = document.createElement("div");
-        row.className = "req-row";
-
-        const header = document.createElement("div");
-        header.className = "req-row-header";
-
-        const title = document.createElement("div");
-        title.className = "req-row-title";
-        title.textContent = "Pedido de revisão " + (index + 1);
-
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.className = "icon";
-        remove.textContent = "×";
-        remove.title = "Remover pedido de revisão";
-        remove.disabled = state.revisoes.length <= 1;
-        remove.addEventListener("click", function () {
-          if (state.revisoes.length <= 1) return;
-          state.revisoes.splice(index, 1);
-          clearResult();
-          renderRevisoes();
-        });
-
-        header.appendChild(title);
-        header.appendChild(remove);
-
-        const fields = document.createElement("div");
-        fields.className = "req-fields";
-
-        const pedidoError = document.createElement("div");
-        pedidoError.className = "error";
-        pedidoError.id = "err-rev-" + index + "-pedido";
-
-        const pedidoInput = makeDateInput(rev.pedido, function () {
-          state.revisoes[index].pedido = maskDateBR(pedidoInput.value);
-          pedidoInput.value = state.revisoes[index].pedido;
-          pedidoInput.classList.remove("invalid");
-          pedidoError.textContent = "";
-          clearResult();
-        });
-        pedidoInput.dataset.revIndex = String(index);
-        pedidoInput.dataset.revField = "pedido";
-
-        const decisaoError = document.createElement("div");
-        decisaoError.className = "error";
-        decisaoError.id = "err-rev-" + index + "-decisao";
-
-        const decisaoInput = makeDateInput(rev.decisao, function () {
-          state.revisoes[index].decisao = maskDateBR(decisaoInput.value);
-          decisaoInput.value = state.revisoes[index].decisao;
-          decisaoInput.classList.remove("invalid");
-          decisaoError.textContent = "";
-          clearResult();
-        });
-        decisaoInput.dataset.revIndex = String(index);
-        decisaoInput.dataset.revField = "decisao";
-
-        fields.appendChild(makeReqField("Protocolo do pedido de revisão", pedidoInput, pedidoError));
-        fields.appendChild(makeReqField("Comunicação da decisão final", decisaoInput, decisaoError));
-        row.appendChild(header);
-        row.appendChild(fields);
-        container.appendChild(row);
-      });
-
-      $("addRevisao").disabled = state.revisoes.length >= 2;
-    }
-
-    function markReqError(index, field, message) {
-      const inp = document.querySelector('[data-req-index="' + index + '"][data-req-field="' + field + '"]');
-      if (inp) inp.classList.add("invalid");
-      const err = $("err-req-" + index + "-" + field);
-      if (err) err.textContent = message;
-    }
-
-    function markRevError(index, field, message) {
-      const inp = document.querySelector('[data-rev-index="' + index + '"][data-rev-field="' + field + '"]');
-      if (inp) inp.classList.add("invalid");
-      const err = $("err-rev-" + index + "-" + field);
-      if (err) err.textContent = message;
-    }
-
-    function validarFormulario() {
-      clearErrors();
-      let valid = true;
-
-      const da = parseDataBR(state.dataAjuizamento);
-      const parsedReqs = state.requerimentos.map((req) => ({
-        der: parseDataBR(req.der),
-        decisao: parseDataBR(req.decisao),
-      }));
-      const parsedRevs = state.revisoes.map((rev) => ({
-        pedido: parseDataBR(rev.pedido),
-        decisao: parseDataBR(rev.decisao),
-      }));
-
-      const pedidosValidos = parsedRevs.map((r) => r.pedido).filter(Boolean);
-      const decisoesRevValidas = parsedRevs.map((r) => r.decisao).filter(Boolean);
-      const minPedidoRev = pedidosValidos.length
-        ? new Date(Math.min.apply(null, pedidosValidos.map((d) => d.getTime())))
-        : null;
-      const maxDecisaoRev = decisoesRevValidas.length
-        ? new Date(Math.max.apply(null, decisoesRevValidas.map((d) => d.getTime())))
-        : null;
-
-      state.requerimentos.forEach((req, index) => {
-        const parsed = parsedReqs[index];
-        let derMsg = "";
-        let decisaoMsg = "";
-
-        if (!req.der) derMsg = "Informe a DER.";
-        else if (digitCount(req.der) < 8) derMsg = "Data incompleta.";
-        else if (!parsed.der) derMsg = "Data inválida ou futura.";
-
-        if (!req.decisao) decisaoMsg = "Informe a decisão final do requerimento.";
-        else if (digitCount(req.decisao) < 8) decisaoMsg = "Data incompleta.";
-        else if (!parsed.decisao) decisaoMsg = "Data inválida ou futura.";
-
-        if (!derMsg && !decisaoMsg && parsed.der && parsed.decisao && parsed.decisao < parsed.der) {
-          decisaoMsg = "Não pode ser anterior à DER.";
-        }
-
-        if (!decisaoMsg && minPedidoRev && parsed.decisao && parsed.decisao > minPedidoRev) {
-          decisaoMsg = "Não pode ser posterior ao pedido administrativo de revisão.";
-        }
-
-        if (derMsg) { valid = false; markReqError(index, "der", derMsg); }
-        if (decisaoMsg) { valid = false; markReqError(index, "decisao", decisaoMsg); }
-      });
-
-      const seen = new Map();
-      parsedReqs.forEach((req, index) => {
-        if (!req.der) return;
-        const key = req.der.getTime();
-        if (seen.has(key)) {
-          valid = false;
-          markReqError(seen.get(key), "der", "DER duplicada.");
-          markReqError(index, "der", "DER duplicada.");
-        } else {
-          seen.set(key, index);
-        }
-      });
-
-      state.revisoes.forEach((rev, index) => {
-        const parsed = parsedRevs[index];
-        let pedidoMsg = "";
-        let decisaoMsg = "";
-
-        if (!rev.pedido) pedidoMsg = "Informe o protocolo do pedido de revisão.";
-        else if (digitCount(rev.pedido) < 8) pedidoMsg = "Data incompleta.";
-        else if (!parsed.pedido) pedidoMsg = "Data inválida ou futura.";
-
-        if (!rev.decisao) decisaoMsg = "Informe a decisão final do pedido de revisão.";
-        else if (digitCount(rev.decisao) < 8) decisaoMsg = "Data incompleta.";
-        else if (!parsed.decisao) decisaoMsg = "Data inválida ou futura.";
-
-        if (!pedidoMsg && !decisaoMsg && parsed.pedido && parsed.decisao && parsed.decisao < parsed.pedido) {
-          decisaoMsg = "Não pode ser anterior ao protocolo do pedido de revisão.";
-        }
-
-        if (!pedidoMsg && index > 0 && parsed.pedido && parsedRevs[0].decisao && parsed.pedido < parsedRevs[0].decisao) {
-          pedidoMsg = "Deve ser posterior à decisão do primeiro pedido de revisão.";
-        }
-
-        if (pedidoMsg) { valid = false; markRevError(index, "pedido", pedidoMsg); }
-        if (decisaoMsg) { valid = false; markRevError(index, "decisao", decisaoMsg); }
-      });
-
-      let ajuizMsg = "";
-      if (!state.dataAjuizamento) ajuizMsg = "Informe a data.";
-      else if (digitCount(state.dataAjuizamento) < 8) ajuizMsg = "Data incompleta.";
-      else if (!da) ajuizMsg = "Data inválida ou futura.";
-
-      if (ajuizMsg) {
-        valid = false;
-        $("dataAjuizamento").classList.add("invalid");
-        $("err-dataAjuizamento").textContent = ajuizMsg;
-      } else if (maxDecisaoRev && da && da <= maxDecisaoRev) {
-        valid = false;
-        $("dataAjuizamento").classList.add("invalid");
-        $("err-dataAjuizamento").textContent = "Deve ser posterior à decisão administrativa final do pedido de revisão.";
       }
-
-      return {
-        valid,
-        parsed: {
-          requerimentos: parsedReqs,
-          revisoes: parsedRevs,
-          dataAjuizamento: da,
-        },
-      };
+      return box;
     }
 
-    function renderResultado() {
-      const r = state.resultado;
-      $("resultadoCard").classList.remove("hidden");
-      $("minutaCard").classList.remove("hidden");
+    function render() {
+      const multi = state.requerimentos.length > 1;
+      const cont = $("reqs");
+      cont.innerHTML = "";
 
-      const marcosHtml = r.marcosNascimento.map((p) =>
-        '<div class="result-line"><span>' + p.label + '</span><strong>prescrição nasce na decisão final</strong></div>'
-      ).join("");
+      state.requerimentos.forEach((req, i) => {
+        const key = "r" + i;
+        const remover = el("button", {
+          type: "button", class: "icon", title: "Remover requerimento", text: "×",
+          onclick: () => { state.requerimentos.splice(i, 1); limparResultado(); render(); },
+        });
+        if (!multi) remover.classList.add("hidden");
 
-      const periodosComputadosHtml = r.periodosComputados.length
-        ? r.periodosComputados.map((p) =>
-            '<div class="result-line"><span>' + p.label + '</span><strong>' + formatarIntervalo(p.intervalo) + '</strong></div>'
-          ).join("")
-        : '<p class="hint">Nenhum pedido de revisão incidiu sobre o quinquênio final.</p>';
+        const campos = [];
+        if (multi) campos.push(campo("NB", key + ".nb", req.nb, "nb", (v) => { req.nb = v; }));
+        campos.push(campo("DER", key + ".der", req.der, "data", (v) => { req.der = v; }));
+        campos.push(campoDecisao("Decisão administrativa final", key + ".decisao", req));
 
-      const revisoesInformadasHtml = r.periodosRevisaoInformados.map((p) =>
-        '<div class="result-line"><span>' + p.label + '</span><strong>' + formatarIntervalo(p.intervalo) + '</strong></div>'
-      ).join("");
+        const card = el("div", { class: "req" }, [
+          el("div", { class: "row-header" }, [
+            el("h3", { text: multi ? "Requerimento " + (i + 1) : "Requerimento de concessão" }),
+            remover,
+          ]),
+          el("div", { class: multi ? "grid" : "grid two" }, campos),
+        ]);
 
-      $("resultado").innerHTML =
-        '<div class="result-line highlight"><span>Marco prescricional final</span><strong>' + fmt(r.marcoPrescricional) + '</strong></div>' +
-        '<div class="result-line"><span>Marco simples (ajuizamento − 5 anos), para conferência</span><strong>' + fmt(r.marcoSimples) + '</strong></div>' +
-        '<h3 style="margin-top:18px;">Nascimento da prescrição nos requerimentos originários</h3>' +
-        '<p class="hint">A DER identifica o requerimento; a prescrição do próprio requerimento nasce com a decisão administrativa final.</p>' +
-        marcosHtml +
-        '<h3 style="margin-top:18px;">Pedidos de revisão efetivamente computados como suspensão</h3>' +
-        periodosComputadosHtml +
-        '<div class="result-line"><span>Suspensão efetivamente acrescida ao quinquênio</span><strong>' + r.suspensaoTotalDias + ' ' + (r.suspensaoTotalDias === 1 ? "dia" : "dias") + '</strong></div>' +
-        '<p class="hint">Diferença a favor do segurado em relação ao marco simples: <strong>' + r.diferencaFavorSegurado + ' ' + (r.diferencaFavorSegurado === 1 ? "dia" : "dias") + '</strong>.</p>' +
-        '<h3 style="margin-top:18px;">Pedidos de revisão informados</h3>' +
-        '<p class="hint">Lista bruta dos pedidos de revisão lançados; quando houver sobreposição, o cálculo usa os intervalos mesclados acima.</p>' +
-        revisoesInformadasHtml;
+        if (req.pendente) {
+          card.appendChild(el("p", { class: "hint", text: "Requerimento sem decisão até o ajuizamento: não há pedido de revisão a informar e não há prescrição." }));
+          card.lastChild.style.margin = "10px 0 0";
+        } else {
+          card.appendChild(blocoRevisoes(req, i));
+        }
+        cont.appendChild(card);
+      });
 
-      $("derStatuses").innerHTML = r.requerimentoStatuses.map((s) => {
-        return '<div class="der-status">' +
-          '<div class="top">' +
-          '<strong>DER ' + fmt(s.der) + '</strong>' +
-          '<span class="badge ' + (s.haPrescricao ? "warning" : "success") + '">' + (s.haPrescricao ? "Prescrição parcial" : "Sem prescrição") + '</span>' +
-          '</div>' +
-          '<p>Decisão final do requerimento: ' + fmt(s.decisaoRequerimento) + ' — marco de nascimento da prescrição relativa ao requerimento originário.</p>' +
-          '<p class="prescricao-texto">' +
-          (s.haPrescricao
-            ? 'Prescritas as parcelas vencidas entre ' + fmt(s.der) + ' e ' + fmt(s.diaAnteriorMarco) + '; preservadas a partir de ' + fmt(r.marcoPrescricional) + '.'
-            : 'Sem prescrição; a decisão final do requerimento é igual ou posterior ao marco prescricional final, de modo que as parcelas desde a DER estão preservadas.') +
-          '</p>' +
-          '</div>';
+      $("addReq").disabled = state.requerimentos.length >= C.MAX_REQUERIMENTOS;
+    }
+
+    // ── Erros ────────────────────────────────────────────────
+
+    function limparErro(key) {
+      const inp = document.querySelector('[data-key="' + key + '"]');
+      if (inp) inp.classList.remove("invalid");
+      const e = $("err-" + key);
+      if (e) e.textContent = "";
+    }
+
+    function limparErros() {
+      document.querySelectorAll("input.invalid").forEach((i) => i.classList.remove("invalid"));
+      document.querySelectorAll(".error").forEach((e) => { e.textContent = ""; });
+      $("err-geral").classList.add("hidden");
+    }
+
+    function mostrarErros(erros) {
+      let primeiro = null;
+      Object.entries(erros).forEach(([key, msg]) => {
+        if (key === "geral") {
+          $("err-geral").textContent = msg;
+          $("err-geral").classList.remove("hidden");
+          return;
+        }
+        const inp = document.querySelector('[data-key="' + key + '"]');
+        if (inp) { inp.classList.add("invalid"); primeiro = primeiro || inp; }
+        const e = $("err-" + key);
+        if (e) e.textContent = msg;
+      });
+      (primeiro || $("err-geral")).scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    // ── Resultado ────────────────────────────────────────────
+
+    function limparResultado() {
+      ["resultadoCard", "minutaCard", "dispositivoCard"].forEach((id) => $(id).classList.add("hidden"));
+      $("err-geral").classList.add("hidden");
+    }
+
+    function maiuscula(s) {
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    function mostrarResultado(res) {
+      const blocos = res.requerimentos.map((r) => {
+        const titulo = res.multi ? C.tituloRequerimento(r) : "Requerimento de concessão";
+        const badge = r.prescricao
+          ? '<span class="badge warning">Prescrição parcial</span>'
+          : '<span class="badge success">Sem prescrição</span>';
+        const linhas = C.linhasRequerimento(r);
+        const itens = linhas.map((l, k) =>
+          '<li' + (k === linhas.length - 1 ? ' class="resultado"' : "") + ">" + esc(maiuscula(l)) + "</li>"
+        ).join("");
+        return '<div class="res-req"><div class="row-header" style="margin:0"><h3>' + esc(titulo) + "</h3>" + badge + "</div><ul>" + itens + "</ul></div>";
       }).join("");
 
-      $("conclusaoBadge").innerHTML = haAlgumaPrescricao(r)
-        ? '<span class="badge danger">Há prescrição em ao menos um requerimento</span>'
-        : '<span class="badge success">Nenhum requerimento atingido pela prescrição</span>';
+      $("resultado").innerHTML =
+        '<p class="res-base">Ajuizamento em <strong>' + C.fmt(res.ajuizamento) +
+        "</strong>. Quinquênio anterior ao ajuizamento: desde <strong>" + C.fmt(res.marcoSimples) + "</strong>.</p>" + blocos;
 
-      $("minuta").value = gerarMinuta({
-        requerimentos: state.parsedDates.requerimentos,
-        revisoes: state.parsedDates.revisoes,
-        dataAjuizamento: state.parsedDates.dataAjuizamento,
-        resultado: r,
-      });
+      $("minuta").value = C.gerarMinuta(res);
+      $("dispositivo").value = C.gerarDispositivo(res);
+      $("dispositivoHint").textContent = res.multi
+        ? "Uma linha por requerimento: use a do requerimento em que a DIB for fixada."
+        : "";
+      $("dispositivoHint").classList.toggle("hidden", !res.multi);
+
+      ["resultadoCard", "minutaCard", "dispositivoCard"].forEach((id) => $(id).classList.remove("hidden"));
+      $("resultadoCard").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function gerarMinuta(input) {
-      const requerimentos = input.requerimentos.slice().sort((a, b) => a.der.getTime() - b.der.getTime());
-      const revisoes = input.revisoes;
-      const dataAjuizamento = input.dataAjuizamento;
-      const resultado = input.resultado;
+    // ── Eventos ──────────────────────────────────────────────
 
-      const linhasRequerimentos = requerimentos.map((r, i) => {
-        return "Requerimento " + (i + 1) + ": DER em " + fmt(r.der) +
-          "; decisão final do requerimento em " + fmt(r.decisao) +
-          ". A prescrição relativa às parcelas postuladas nesse requerimento passou a correr apenas após a decisão administrativa final.";
-      }).join("\n\n");
+    $("ajuizamento").addEventListener("input", function () {
+      this.value = C.mascaraData(this.value);
+      state.ajuizamento = this.value;
+      limparErro("ajuizamento");
+      limparResultado();
+    });
 
-      const linhasRevisoes = revisoes.map((r, i) => {
-        return "Pedido de revisão " + (i + 1) + ": protocolado em " + fmt(r.pedido) +
-          "; decisão administrativa final comunicada em " + fmt(r.decisao) +
-          ". Nesse período, o prazo prescricional já iniciado ficou suspenso.";
-      }).join("\n\n");
+    $("addReq").addEventListener("click", () => {
+      if (state.requerimentos.length >= C.MAX_REQUERIMENTOS) return;
+      state.requerimentos.push(novoRequerimento(false));
+      limparResultado();
+      render();
+    });
 
-      const linhasNascimento = resultado.marcosNascimento.map((p) =>
-        "• " + p.label + ": a prescrição nasce na decisão final do requerimento, em " + fmt(p.decisao) + "."
-      ).join("\n");
+    $("limpar").addEventListener("click", () => {
+      state.ajuizamento = "";
+      state.requerimentos = [novoRequerimento(true)];
+      $("ajuizamento").value = "";
+      limparErros();
+      limparResultado();
+      render();
+    });
 
-      const linhasSuspensao = resultado.periodosComputados.length
-        ? resultado.periodosComputados.map((p) => "• " + p.label + ": " + formatarIntervalo(p.intervalo) + ".").join("\n")
-        : "• Nenhum pedido de revisão incidiu sobre o quinquênio final.";
+    $("calcular").addEventListener("click", () => {
+      limparErros();
+      limparResultado();
+      const v = C.validar(state);
+      if (!v.ok) { mostrarErros(v.erros); return; }
+      mostrarResultado(C.calcular(v.dados));
+    });
 
-      const conclusao = haAlgumaPrescricao(resultado)
-        ? gerarConclusaoComPrescricao(resultado)
-        : "Como nenhuma decisão final de requerimento originário é anterior ao marco prescricional acima identificado, não há parcelas atingidas pela prescrição quinquenal.";
-
-      return `Prejudicial de mérito: prescrição.
-
-As pretensões de natureza previdenciária deduzidas em face do INSS submetem-se ao prazo prescricional quinquenal previsto no art. 1º do Decreto nº 20.910/32, estendido às autarquias pelo art. 2º do Decreto-Lei nº 4.597/42 e reafirmado, no âmbito da legislação de regência, pelo parágrafo único do art. 103 da Lei nº 8.213/91. Cuidando-se de relação jurídica de trato sucessivo, e não havendo negativa do próprio fundo de direito, a prescrição alcança apenas as parcelas vencidas no quinquênio anterior à propositura da ação.
-
-No requerimento administrativo originário, a pretensão resistida somente se consolida com a decisão final da Administração. Por isso, a prescrição relativa às parcelas postuladas naquele requerimento não nasce na DER: ela passa a correr apenas após a comunicação da decisão administrativa final. Não se trata, nesse ponto, de suspensão de prazo já iniciado, mas de definição do marco inicial da própria prescrição.
-
-Diversamente, quando é formulado pedido administrativo de revisão sobre matéria já decidida, há causa suspensiva — e não interruptiva — da prescrição, nos termos do art. 4º do Decreto nº 20.910/32, segundo o qual não corre o prazo prescricional enquanto a Administração estiver examinando o requerimento do interessado. Trata-se de orientação consagrada na Súmula nº 74 da Turma Nacional de Uniformização dos Juizados Especiais Federais (“O prazo de prescrição fica suspenso pela formulação de requerimento administrativo e volta a correr pelo saldo remanescente após a ciência da decisão administrativa final”). Assim, o cálculo distingue duas etapas: primeiro, identifica-se o nascimento da prescrição com a decisão final do requerimento originário; depois, descontam-se os períodos de suspensão decorrentes de pedidos de revisão.
-
-No caso, os marcos pertinentes para a análise da prescrição são os seguintes:
-
-${linhasRequerimentos}
-
-${linhasRevisoes}
-
-Ajuizamento da ação: ${fmt(dataAjuizamento)}.
-
-Aplicação da fórmula ao caso concreto:
-
-(i) Marco prescricional simples, correspondente ao quinquênio imediatamente anterior ao ajuizamento, antes da consideração das suspensões administrativas posteriores: ${fmt(resultado.marcoSimples)}.
-
-(ii) Marco de nascimento da prescrição em cada requerimento originário:
-${linhasNascimento}
-
-(iii) Pedidos de revisão mesclados e efetivamente computados como suspensão de prazo já iniciado:
-${linhasSuspensao}
-Total efetivamente acrescido ao quinquênio em razão dos pedidos de revisão: ${resultado.suspensaoTotalDias} ${resultado.suspensaoTotalDias === 1 ? "dia" : "dias"}.
-
-(iv) Marco prescricional final, obtido pela aplicação conjunta dessas premissas — nascimento da prescrição com a decisão final do requerimento originário e suspensão durante os pedidos de revisão: ${fmt(resultado.marcoPrescricional)}.
-
-${conclusao}`;
-    }
-
-    function gerarConclusaoComPrescricao(r) {
-      const linhas = r.requerimentoStatuses.map((s) => {
-        if (s.haPrescricao) {
-          return "Em relação à DER de " + fmt(s.der) +
-            " (decisão final do requerimento em " + fmt(s.decisaoRequerimento) +
-            "): como a decisão final é anterior ao marco prescricional final, estão prescritas as parcelas vencidas entre " +
-            fmt(s.der) + " e " + fmt(s.diaAnteriorMarco) +
-            ". As parcelas vencidas a partir de " + fmt(r.marcoPrescricional) + " estão preservadas.";
+    document.querySelectorAll("[data-copiar]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const area = $(btn.dataset.copiar);
+        const rotulo = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(area.value);
+        } catch {
+          area.focus();
+          area.select();
+          document.execCommand("copy");
         }
-
-        return "Em relação à DER de " + fmt(s.der) +
-          " (decisão final do requerimento em " + fmt(s.decisaoRequerimento) +
-          "): não há parcelas prescritas, pois a prescrição somente nasceu com a decisão final do requerimento, que não é anterior ao marco prescricional final.";
+        btn.textContent = "Copiado";
+        setTimeout(() => { btn.textContent = rotulo; }, 1200);
       });
-
-      return `Considerando o marco prescricional acima identificado, tem-se o seguinte:
-
-${linhas.map((l) => "• " + l).join("\n\n")}
-
-Em síntese, somente estão prescritas parcelas vinculadas a requerimentos cuja decisão final administrativa seja anterior ao marco prescricional final; parcelas vencidas a partir desse marco ficam preservadas.`;
-    }
-
-    $("dataAjuizamento").addEventListener("input", function () {
-      setFieldValue("dataAjuizamento", this.value);
     });
 
-    $("addReq").addEventListener("click", function () {
-      if (state.requerimentos.length >= 5) return;
-      state.requerimentos.push({ der: "", decisao: "" });
-      clearResult();
-      renderRequerimentos();
-    });
-
-    $("addRevisao").addEventListener("click", function () {
-      if (state.revisoes.length >= 2) return;
-      state.revisoes.push({ pedido: "", decisao: "" });
-      clearResult();
-      renderRevisoes();
-    });
-
-    $("limpar").addEventListener("click", function () {
-      state.requerimentos = [{ der: "", decisao: "" }];
-      state.revisoes = [{ pedido: "", decisao: "" }];
-      state.dataAjuizamento = "";
-      $("dataAjuizamento").value = "";
-      clearErrors();
-      clearResult();
-      renderRequerimentos();
-      renderRevisoes();
-    });
-
-    $("calcular").addEventListener("click", function () {
-      const validation = validarFormulario();
-      if (!validation.valid) return;
-      const parsed = validation.parsed;
-      const resultado = calcularPrescricao({
-        requerimentos: parsed.requerimentos,
-        revisoes: parsed.revisoes,
-        dataAjuizamento: parsed.dataAjuizamento,
-      });
-      state.resultado = resultado;
-      state.parsedDates = parsed;
-      renderResultado();
-    });
-
-    $("copiar").addEventListener("click", async function () {
-      const text = $("minuta").value;
-      try {
-        await navigator.clipboard.writeText(text);
-        $("copiar").textContent = "Copiado";
-        setTimeout(function () { $("copiar").textContent = "Copiar minuta"; }, 1200);
-      } catch {
-        $("minuta").focus();
-        $("minuta").select();
-        document.execCommand("copy");
-      }
-    });
-
-    renderRequerimentos();
-    renderRevisoes();
+    render();
   </script>
 </body>
 </html>
