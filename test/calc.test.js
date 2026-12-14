@@ -55,7 +55,7 @@ test("revisão encerrada antes do quinquênio não altera o marco", () => {
     requerimentos: [req("10/01/2017", "01/06/2017", [rev("01/01/2018", "01/01/2019")])],
   });
   assert.equal(C.fmt(res.requerimentos[0].marco), "01/03/2019");
-  assert.match(minuta, /encerrado antes do quinquênio, sem efeito sobre o marco/);
+  assert.match(minuta, /encerrado antes do marco prescricional, sem efeito sobre ele/);
   assert.match(minuta, /– marco prescricional: 01\/03\/2019;/);
 });
 
@@ -85,7 +85,7 @@ test("dois requerimentos: cada revisão afeta só o seu requerimento (modelo B)"
   assert.equal(r2.suspensao, 181);
   assert.equal(C.fmt(r2.marco), "01/09/2018");
   assert.equal(r2.motivo, "decisao_posterior");
-  assert.match(minuta, /Requerimento NB 187\.272\.635-3:\n– requerimento de concessão: DER em 10\/01\/2015; decisão administrativa em 01\/06\/2015;/);
+  assert.match(minuta, /Requerimento NB 187\.272\.635-3:\n– requerimento de concessão: DER em 10\/01\/2015, com decisão administrativa em 01\/06\/2015;/);
   assert.match(minuta, /Requerimento NB 193\.117\.540-0:/);
   assert.equal(dispositivo,
     "NB 187.272.635-3 (DER 10/01/2015): declaro a prescrição das parcelas vencidas antes de 01/10/2017.\n" +
@@ -125,7 +125,7 @@ test("requerimento pendente no ajuizamento: sem prescrição", () => {
     ],
   });
   assert.equal(res.requerimentos[1].motivo, "pendente");
-  assert.match(minuta, /sem decisão administrativa até o ajuizamento;\n– resultado: não há parcelas prescritas, pois o requerimento estava pendente de decisão no ajuizamento\./);
+  assert.match(minuta, /, sem decisão administrativa até o ajuizamento;\n– resultado: não há parcelas prescritas, pois o requerimento estava pendente de decisão no ajuizamento\./);
 });
 
 test("DER posterior ao marco", () => {
@@ -207,4 +207,26 @@ test("máscaras", () => {
   assert.equal(C.mascaraNB("1872726353"), "187.272.635-3");
   assert.equal(C.mascaraNB("18727"), "187.27");
   assert.equal(C.mascaraData("01032024"), "01/03/2024");
+});
+
+test("decisão na data exata do marco: sem prescrição, com redação exata", () => {
+  const { res, minuta } = rodar({
+    ajuizamento: "01/03/2024",
+    requerimentos: [req("10/01/2017", "01/10/2017", [rev("01/01/2018", "01/06/2019")])],
+  });
+  assert.equal(C.fmt(res.requerimentos[0].marco), "01/10/2017");
+  assert.equal(res.requerimentos[0].motivo, "decisao_posterior");
+  assert.match(minuta, /foi decidido na data do marco\./);
+});
+
+test("revisão que deixa de alcançar o marco depois do recuo é descrita como sem efeito", () => {
+  // 2ª revisão recua o marco para 31/08/2018; a 1ª terminou em 01/01/2018, antes dele.
+  const { res, minuta } = rodar({
+    ajuizamento: "01/03/2024",
+    requerimentos: [req("10/01/2016", "01/06/2016", [rev("01/07/2017", "01/01/2018"), rev("01/02/2020", "01/08/2020")])],
+  });
+  const r = res.requerimentos[0];
+  assert.deepEqual(r.revisoes.map((v) => v.efetiva), [false, true]);
+  assert.match(minuta, /1º pedido de revisão: de 01\/07\/2017 a 01\/01\/2018, encerrado antes do marco prescricional, sem efeito sobre ele;/);
+  assert.match(minuta, /2º pedido de revisão: de 01\/02\/2020 a 01\/08\/2020 \(182 dias de suspensão\);/);
 });

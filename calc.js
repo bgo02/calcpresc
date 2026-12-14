@@ -253,7 +253,7 @@
   function linhasRequerimento(r) {
     const L = [];
     L.push("requerimento de concessão: DER em " + fmt(r.der) +
-      (r.pendente ? "; sem decisão administrativa até o ajuizamento" : "; decisão administrativa em " + fmt(r.decisao)));
+      (r.pendente ? ", sem decisão administrativa até o ajuizamento" : ", com decisão administrativa em " + fmt(r.decisao)));
 
     if (!r.pendente) {
       if (r.revisoes.length === 0) {
@@ -264,7 +264,7 @@
           let t;
           if (v.pendente) t = "de " + fmt(v.protocolo) + " até o ajuizamento, sem decisão (" + dias(v.dias) + " de suspensão)";
           else if (v.efetiva) t = "de " + fmt(v.protocolo) + " a " + fmt(v.decisao) + " (" + dias(v.dias) + " de suspensão)";
-          else t = "de " + fmt(v.protocolo) + " a " + fmt(v.decisao) + ", encerrado antes do quinquênio, sem efeito sobre o marco";
+          else t = "de " + fmt(v.protocolo) + " a " + fmt(v.decisao) + ", encerrado antes do marco prescricional, sem efeito sobre ele";
           L.push(rot + ": " + t);
         });
       }
@@ -275,8 +275,10 @@
 
     const resultado = {
       prescricao: "prescritas as parcelas vencidas antes de " + fmt(r.marco),
-      decisao_posterior: "não há parcelas prescritas, pois o requerimento foi decidido após o marco",
-      der_posterior: "não há parcelas prescritas, pois a DER é posterior ao marco",
+      decisao_posterior: "não há parcelas prescritas, pois o requerimento foi decidido " +
+        (r.decisao === r.marco ? "na data do marco" : "após o marco"),
+      der_posterior: "não há parcelas prescritas, pois a DER " +
+        (r.der === r.marco ? "coincide com o marco" : "é posterior ao marco"),
       pendente: "não há parcelas prescritas, pois o requerimento estava pendente de decisão no ajuizamento",
     }[r.motivo];
     L.push("resultado: " + resultado);
@@ -294,7 +296,7 @@
 
   const FUNDAMENTO =
     "O direito ao benefício previdenciário não se sujeita à prescrição do fundo de direito, ainda que tenha havido indeferimento administrativo (STF, ADI 6.096). A prescrição quinquenal (art. 1º do Decreto nº 20.910/32 e art. 103, parágrafo único, da Lei nº 8.213/91) alcança apenas as parcelas vencidas antes do quinquênio que precede o ajuizamento (Súmula 85 do STJ).\n\n" +
-    "O prazo não corre enquanto a Administração examina o pedido do interessado (art. 4º do Decreto nº 20.910/32). Nos termos da Súmula 74 da TNU, “o prazo de prescrição fica suspenso pela formulação de requerimento administrativo e volta a correr pelo saldo remanescente após a ciência da decisão administrativa final”. Assim, as parcelas vencidas durante a tramitação do requerimento de concessão somente passam a prescrever após a decisão administrativa, e o pedido de revisão suspende a prescrição das parcelas do requerimento a que se refere: quando sua tramitação alcança o quinquênio anterior ao ajuizamento, o marco prescricional recua pelo mesmo número de dias. Há prescrição, portanto, apenas quando a decisão do requerimento de concessão é anterior ao marco assim apurado.";
+    "O prazo não corre enquanto a Administração examina o pedido do interessado (art. 4º do Decreto nº 20.910/32). Nos termos da Súmula 74 da TNU, “O prazo de prescrição fica suspenso pela formulação de requerimento administrativo e volta a correr pelo saldo remanescente após a ciência da decisão administrativa final”. Assim, as parcelas vencidas durante a tramitação do requerimento de concessão somente passam a prescrever após a decisão administrativa, e o pedido de revisão suspende a prescrição das parcelas do requerimento a que se refere: quando sua tramitação alcança o marco prescricional, este recua pelo número de dias da tramitação. Há prescrição, portanto, apenas quando a decisão do requerimento de concessão é anterior ao marco assim apurado.";
 
   function gerarMinuta(res) {
     const partes = [
