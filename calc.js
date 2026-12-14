@@ -262,7 +262,12 @@
         r.revisoes.forEach((v, j) => {
           const rot = r.revisoes.length > 1 ? (j + 1) + "º pedido de revisão" : "pedido de revisão";
           let t;
-          if (v.pendente) t = "de " + fmt(v.protocolo) + " até o ajuizamento, sem decisão (" + dias(v.dias) + " de suspensão)";
+          if (v.dias === 0) {
+            t = v.pendente
+              ? "protocolado na data do ajuizamento, sem efeito sobre o marco"
+              : "protocolado e decidido em " + fmt(v.protocolo) + ", sem efeito sobre o marco";
+          }
+          else if (v.pendente) t = "de " + fmt(v.protocolo) + " até o ajuizamento, sem decisão (" + dias(v.dias) + " de suspensão)";
           else if (v.efetiva) t = "de " + fmt(v.protocolo) + " a " + fmt(v.decisao) + " (" + dias(v.dias) + " de suspensão)";
           else t = "de " + fmt(v.protocolo) + " a " + fmt(v.decisao) + ", encerrado antes do marco prescricional, sem efeito sobre ele";
           L.push(rot + ": " + t);

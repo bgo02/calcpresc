@@ -230,3 +230,48 @@ test("revisão que deixa de alcançar o marco depois do recuo é descrita como s
   assert.match(minuta, /1º pedido de revisão: de 01\/07\/2017 a 01\/01\/2018, encerrado antes do marco prescricional, sem efeito sobre ele;/);
   assert.match(minuta, /2º pedido de revisão: de 01\/02\/2020 a 01\/08\/2020 \(182 dias de suspensão\);/);
 });
+
+test("revisão sem dias de tramitação não gera '0 dias' nem frase falsa", () => {
+  const a = rodar({
+    ajuizamento: "01/03/2024",
+    requerimentos: [req("10/01/2017", "01/06/2017", [rev("01/03/2024", "", true)])],
+  });
+  assert.match(a.minuta, /– pedido de revisão: protocolado na data do ajuizamento, sem efeito sobre o marco;/);
+  const b = rodar({
+    ajuizamento: "01/03/2024",
+    requerimentos: [req("10/01/2017", "01/06/2017", [rev("01/06/2019", "01/06/2019")])],
+  });
+  assert.match(b.minuta, /– pedido de revisão: protocolado e decidido em 01\/06\/2019, sem efeito sobre o marco;/);
+  assert.doesNotMatch(a.minuta + b.minuta, /\b0 dias/);
+});
+
+test("confere com contagem independente, parcela a parcela, em casos aleatórios", () => {
+  let seed = 987654;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  const D0 = C.parseData("01/01/2012"), D1 = C.parseData("14/12/2026");
+  for (let k = 0; k < 500; k++) {
+    const aj = ri(D0, D1);
+    const der = ri(aj - 5500, aj);
+    const decisao = Math.min(aj, der + ri(0, 900));
+    const revisoes = [];
+    let cur = decisao;
+    for (let j = 0; j < ri(0, 2); j++) {
+      const p = Math.min(aj, cur + ri(0, 2200));
+      const f = Math.min(aj, p + ri(0, 900));
+      revisoes.push({ protocolo: p, decisao: f, pendente: false });
+      cur = f;
+    }
+    const r = { nb: "", der, decisao, pendente: false, revisoes };
+    const res = C.calcularRequerimento(r, aj);
+    const ms = C.marcoSimples(aj);
+    let primeiraPreservada = null;
+    for (let t = der; t <= aj && primeiraPreservada == null; t++) {
+      const s = Math.max(t, decisao);
+      const susp = revisoes.reduce((acc, v) => acc + Math.max(0, Math.min(v.decisao, aj) - Math.max(v.protocolo, s)), 0);
+      if (s + susp >= ms) primeiraPreservada = t;
+    }
+    const esperado = primeiraPreservada === der ? null : primeiraPreservada;
+    assert.equal(res.prescricao ? res.marco : null, esperado, JSON.stringify({ aj, der, decisao, revisoes }));
+  }
+});
